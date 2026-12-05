@@ -62,13 +62,18 @@ When the agent runs a command, it starts `sh`/`bash` from the engine's `PATH`, w
 
 The `full` flavor has no Ubuntu rootfs. Its `PATH` can point at Android's `/system/bin` (toybox: `sh`, `ls`, `cp`, `sed`, `grep`, …), but there is no `git`, `rg`, `node`, `npm` or package manager.
 
-Options, not yet decided:
+Decision: bundle a minimal userland in the `full` flavor.
 
-1. Accept the system toolset. Good for chat, edits and review; shell-heavy work belongs to built-in Linux or Termux. Show that on the native card.
-2. Bundle a minimal userland (busybox plus git, maybe `rg`). Adds size and update work.
-3. Reuse Termux's binaries when Termux is installed. Hybrid; paths and permissions get fragile.
+| Tool | Approx size | Why |
+|---|---|---|
+| `ripgrep` static aarch64 | ~5 MB | search |
+| `git` | ~15 MB | commits, diffs |
+| `busybox` | ~1–2 MB | fills toybox gaps |
+| `curl` | ~1 MB | network tasks |
 
-V1 recommendation: option 1, stated plainly on the card.
+That is roughly +20–25 MB on top of the engine. Node is not needed; the binary carries Bun.
+
+Root and Shizuku are deferred. They are an optional future path for people who need deeper device access, not part of V1. Shizuku does not provide a userland, and root adds risk for no coding benefit.
 
 ### Profile
 
@@ -162,7 +167,7 @@ No local build on this phone. Use GitHub Actions on the fork.
 ## Out of scope (deferred)
 
 - Engine self-update.
-- Separate "full" APK flavor.
+- Root and Shizuku integration (optional future).
 - Stripping the embedded web UI.
 - x86_64 support.
 - Running both engines at once.
