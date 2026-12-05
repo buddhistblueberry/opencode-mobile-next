@@ -95,6 +95,19 @@ Therefore:
 
 App update flow already exists: Settings > This app > Updates.
 
+### Release automation, `full` flavor
+
+We do not rebuild OpenCode. We consume `bd-loser/opencode-bionic` releases.
+
+1. Pin engine version and SHA-256 in `native/engine-pin.json`.
+2. A scheduled workflow checks stable releases from `bd-loser/opencode-bionic`.
+3. On a newer stable version: download the `.deb` or raw binary, verify `SHA256SUMS`, update the pin, bump the app version code, build `full`, publish a draft release.
+4. `lite` rebuilds only on app code changes.
+5. The dev channel is ignored; hourly builds would spam releases.
+6. Every build is pinned and verified, so the supply chain is explicit.
+
+Cadence: to be decided — every stable engine release, or a periodic check.
+
 ## Non-goals
 
 - Replacing the built-in Linux engine.
