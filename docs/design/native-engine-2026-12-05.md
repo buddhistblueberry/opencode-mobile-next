@@ -54,6 +54,22 @@ Therefore:
 - Health check before saving the profile.
 - Stop on user action, on engine switch, and on app exit policy.
 
+### Shell and tools
+
+The engine is one child process of the app. There is no separate shell binary inside the app.
+
+When the agent runs a command, it starts `sh`/`bash` from the engine's `PATH`, with the engine's `HOME` and working directory. The app's own terminal screen is separate and does not host that shell.
+
+The `full` flavor has no Ubuntu rootfs. Its `PATH` can point at Android's `/system/bin` (toybox: `sh`, `ls`, `cp`, `sed`, `grep`, …), but there is no `git`, `rg`, `node`, `npm` or package manager.
+
+Options, not yet decided:
+
+1. Accept the system toolset. Good for chat, edits and review; shell-heavy work belongs to built-in Linux or Termux. Show that on the native card.
+2. Bundle a minimal userland (busybox plus git, maybe `rg`). Adds size and update work.
+3. Reuse Termux's binaries when Termux is installed. Hybrid; paths and permissions get fragile.
+
+V1 recommendation: option 1, stated plainly on the card.
+
 ### Profile
 
 - Managed profile labelled `OpenCode (native)`.
