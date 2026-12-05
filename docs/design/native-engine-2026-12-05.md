@@ -138,10 +138,23 @@ No local build on this phone. Use GitHub Actions on the fork.
 - x86_64 support.
 - Running both engines at once.
 
+## Packaging decision: two flavors
+
+Owner decision: publish two builds from the same release.
+
+| Flavor | Contains | ABIs | Size |
+|---|---|---|---|
+| `full` | Built-in Linux + Termux + native engine | `arm64-v8a` only | roughly +68 MB download, +192 MB installed |
+| `lite` | Built-in Linux + Termux | all current ABIs | current APK size |
+
+- Same package name and signing key. Installing `lite` over `full` keeps data but removes the native engine.
+- Release notes state which file to download and what is lost when switching.
+- Both flavors share the same version code and tag.
+- `full` cannot exist for `x86_64`; the bionic binary is aarch64 only.
+
 ## Open questions
 
-1. Main APK for all users, or a separate flavor that includes the engine?
-2. Is +192 MB installed and ~+68 MB download acceptable for this fork?
-3. Keep port `4098`?
+1. Is +192 MB installed and ~+68 MB download acceptable for the `full` flavor?
+2. Keep port `4098`?
 4. Password: generated per install, or fixed per profile?
 5. Allow engine and built-in Linux profiles side by side, or one phone engine at a time?
