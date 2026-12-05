@@ -66,6 +66,19 @@ Therefore:
 - RAM floor `1024 MB` for this engine (issue #3). Built-in Ubuntu keeps `1800 MB`.
 - Space check covers the installed library size.
 
+### Engine updates
+
+The bundled binary sits in `nativeLibraryDir`, which is read-only and system-managed. On target SDK 36 the app cannot download a newer binary and execute it from app storage.
+
+Therefore:
+
+- A new engine version arrives **only with a new app release**. The app shows a "bundle" format for the engine, so the size is part of the app download.
+- The app can check `bd-loser/opencode-bionic` releases and say "a newer engine is available in a newer app build". It must not download and run it.
+- The Termux path updates independently: `pkg upgrade opencode`.
+- If independent engine updates become mandatory, the honest route is a separate helper package with a lower target SDK (the Termux pattern), not this bundled path.
+
+App update flow already exists: Settings > This app > Updates.
+
 ## Non-goals
 
 - Replacing the built-in Linux engine.
